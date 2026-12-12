@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================= OBSIDIAN & GOLD DESIGN SYSTEM =================== */
+
+:root {
+  --font-display: "Cinzel Decorative", serif;
+  --font-serif-alt: "Cormorant Garamond", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --obsidian: #070709;
+  --onyx: #111115;
+  --champagne: #d4af37;
+  --brass: #aa8220;
+  --luminous: #f5e0a3;
+  --ivory: #f4f1ea;
+  --pewter: #9a958c;
+  --gold-hairline: rgba(212, 175, 55, 0.25);
+  --gold-hairline-strong: rgba(212, 175, 55, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #fff;
+}
+
+/* Obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a3320, #241f10);
+  border-radius: 8px;
+  border: 2px solid #0a0a0d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #55491f, #37300f);
+}
+
+/* ------------------------- reusable luxury pieces ------------------------ */
+
+@layer components {
+  /* Hairline metallic card */
+  .glass-card {
+    background: linear-gradient(155deg, rgba(17, 17, 21, 0.82), rgba(11, 11, 14, 0.88));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--gold-hairline);
+    border-radius: 1.1rem;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Chamfered horology module (cut corners like a watch bezel) */
+  .chamfer {
+    clip-path: polygon(
+      14px 0, calc(100% - 14px) 0, 100% 14px,
+      100% calc(100% - 14px), calc(100% - 14px) 100%,
+      14px 100%, 0 calc(100% - 14px), 0 14px
+    );
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      112deg,
+      #8a6a1c 0%, var(--brass) 18%, var(--champagne) 40%,
+      var(--luminous) 52%, var(--champagne) 66%, var(--brass) 84%, #8a6a1c 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-hairline-x {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-hairline-strong) 18%, var(--luminous) 50%, var(--gold-hairline-strong) 82%, transparent);
+  }
+
+  .btn-gold {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.6rem;
+    border-radius: 9999px;
+    color: #171204;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    background: linear-gradient(120deg, var(--brass) 0%, var(--champagne) 34%, var(--luminous) 50%, var(--champagne) 66%, var(--brass) 100%);
+    box-shadow: 0 10px 30px -8px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .btn-gold:active {
+    transform: translateY(1px);
+  }
+
+  .btn-ghost-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 9999px;
+    color: var(--luminous);
+    border: 1px solid var(--gold-hairline-strong);
+    background: rgba(212, 175, 55, 0.06);
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-ghost-gold:hover {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: var(--champagne);
+  }
+
+  /* Obsidian input fields */
+  .field-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    background: rgba(7, 7, 9, 0.65);
+    color: var(--ivory);
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field-input::placeholder {
+    color: rgba(154, 149, 140, 0.55);
+  }
+  .field-input:focus {
+    border-color: var(--champagne);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+  }
+}
+
+/* Full-page matte grain — feTurbulence noise, 3.5% opacity */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Tap-target floor */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Masonry wall */
+.masonry {
+  column-gap: 1rem;
+}
+.masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+@media (min-width: 640px) {
+  .masonry { column-count: 2; }
+}
+@media (min-width: 1024px) {
+  .masonry { column-count: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#070709"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="32" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="bold" fill="#D4AF37" text-anchor="middle">LE</text>
+  <text x="32" y="47" font-family="Menlo, Consolas, monospace" font-size="12" fill="#F5E0A3" text-anchor="middle" letter-spacing="2">60</text>
+  <text x="32" y="38" font-size="7" fill="#AA8220" text-anchor="middle">&#9670;</text>
+</svg>
